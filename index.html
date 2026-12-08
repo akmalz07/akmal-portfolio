@@ -71,6 +71,12 @@ nav a:hover{color:var(--violet)}
 .facts div{border-top:2px solid var(--violet);padding-top:12px}
 .facts strong{display:block;font:700 34px/1.1 "Playfair Display",Georgia,serif;color:var(--navy)}
 .facts span{font-size:14px;color:var(--soft)}
+.co{background:var(--navy);color:#fff}
+.co .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px 40px;flex-wrap:wrap;padding-block:32px}
+.co .mark{flex:none;width:56px;height:56px;border-radius:14px;background:var(--violet);display:grid;place-items:center;font:700 20px "Playfair Display",Georgia,serif}
+.co .txt{display:flex;gap:18px;align-items:center;flex:1 1 420px}
+.co h3{color:#fff;font-size:24px}
+.co p{margin:4px 0 0;color:#cbd5e1}
 .center{text-align:center}
 .center .rule{margin-inline:auto}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 48px;margin-top:40px}
@@ -198,6 +204,13 @@ footer .top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) min
         <div><strong>10</strong><span>Certifications</span></div>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="co" id="company" aria-label="My company">
+  <div class="wrap">
+    <div class="txt"><span class="mark" aria-hidden="true">MAZ</span><div><h3>MAZ Global <em>Tech Solutions</em></h3><p>My tech startup, founded in December 2026. Technology solutions and websites for businesses.</p></div></div>
+    <a class="pill violet" id="co-link" href="mailto:zuhairglobaltech@gmail.com">Contact my company →</a>
   </div>
 </section>
 
