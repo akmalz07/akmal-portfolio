@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akmal Portfolio</title>
+<meta name="claude:search" content="A formal one-page portfolio website for a data analyst, with an introduction, about section, selected projects, experience timeline, skills, certifications and a contact form. Clean black and white layout with a mint colour field and large geometric project artwork. Similar to a professional CV or résumé website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE formal, quiet confidence: a professional dossier, not a poster
+   IDEA a well-set CV printed on heavy white stock with one mint field, like a firm's capability statement
+   PICTURE a full-height mint panel with a large monogram, photo frame and the three headline facts; each project gets its own generated line artwork
+   COLOUR white ground, black ink, mint #b8f5d0 field; at night black ground with mint as ink
+   TYPE Space Grotesk 700 for display, Inter for text
+   LAYOUT laptop: name and statement left on white, mint panel right running to the edge; phone: name, panel, then sections stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c0d0d);--ink:light-dark(#0b0b0b,#f2f4f3);--soft:light-dark(#4a4f4d,#a9b2ae);--line:light-dark(#e3e6e4,#262a28);--mint:light-dark(#b8f5d0,#b8f5d0);--field:light-dark(#b8f5d0,#141a17);--fieldink:light-dark(#0b0b0b,#b8f5d0);--card:light-dark(#f6f8f7,#131615);--ph:light-dark(#fff3b0,#3a3412)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:20px;line-height:1.2}
+p{margin:0 0 1em}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.ph{background:var(--ph);border-bottom:1.5px dashed currentColor;padding:0 .2em;border-radius:2px}
+.note{font-size:13px;color:var(--soft)}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.brand{font:700 18px "Space Grotesk",sans-serif;text-decoration:none;margin-right:auto}
+.links{display:flex;gap:4px;flex-wrap:wrap;overflow-x:auto}
+.links a{text-decoration:none;font-size:15px;padding:10px 12px;border-radius:8px;color:var(--soft);white-space:nowrap}
+.links a:hover,.links a:focus-visible{color:var(--ink);background:var(--card)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;font:600 15px Inter,sans-serif;text-decoration:none;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:focus-visible,.links a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #2bb673;outline-offset:2px}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);border-bottom:1px solid var(--line)}
+.hero .text{padding:clamp(40px,7vw,104px) clamp(16px,4vw,56px) clamp(40px,6vw,80px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;gap:22px}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--soft)}
+.status i{width:9px;height:9px;border-radius:50%;background:#2bb673;box-shadow:0 0 0 4px color-mix(in srgb,#2bb673 25%,transparent)}
+.hero h1{font-size:clamp(44px,7vw,84px)}
+.role{font:500 clamp(19px,2vw,24px)/1.35 "Space Grotesk",sans-serif;margin:0}
+.lead{max-width:34em;color:var(--soft);font-size:17px;margin:0}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.panel{background:var(--field);color:var(--fieldink);position:relative;display:grid;grid-template-rows:1fr auto;min-height:520px;overflow:hidden}
+.panel svg.mono{position:absolute;inset:0;width:100%;height:100%}
+.frame{position:relative;align-self:center;justify-self:center;width:min(62%,300px);aspect-ratio:4/5;border:1.5px solid currentColor;border-radius:4px;background:var(--bg);display:grid;place-items:center;text-align:center;padding:16px;font-size:14px;color:var(--soft);margin-top:40px}
+.frame b{display:block;font:700 64px "Space Grotesk",sans-serif;color:var(--ink);letter-spacing:-.04em}
+.facts{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1.5px solid currentColor}
+.facts div{padding:16px 18px;border-right:1.5px solid currentColor}
+.facts div:last-child{border-right:0}
+.facts strong{display:block;font:700 clamp(24px,3vw,34px)/1 "Space Grotesk",sans-serif}
+.facts span{font-size:13px}
+/* about */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,5vw,72px);align-items:start}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+.card small{display:block;font-size:13px;color:var(--soft);margin-bottom:6px}
+.card p{margin:6px 0 0;font-size:15px;color:var(--soft)}
+/* work */
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:32px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.proj{border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.art{aspect-ratio:16/9;background:var(--field);color:var(--fieldink)}
+.art svg{width:100%;height:100%;display:block}
+.proj .body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.proj .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.yr{font-size:14px;color:var(--soft);white-space:nowrap}
+.proj p{margin:0;color:var(--soft);font-size:15px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.tags span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+/* experience */
+.alt{background:var(--card);border-block:1px solid var(--line)}
+.tl{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
+.tl li{display:grid;grid-template-columns:11em minmax(0,1fr);gap:24px;padding:24px 0;border-bottom:1px solid var(--line)}
+.when{font:500 15px "Space Grotesk",sans-serif;white-space:nowrap}
+.tl h3 span{font:400 16px Inter,sans-serif;color:var(--soft)}
+.tl ul{margin:10px 0 0;padding-left:1.1em;color:var(--soft);font-size:15px}
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.sk .tags span{font-size:14px;padding:6px 12px}
+.sk h3{padding-bottom:12px;border-bottom:1.5px solid var(--ink);margin-bottom:14px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;margin-bottom:12px;font-size:15px}
+.meter{grid-column:1/-1;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--ink)}
+.lvl{font-size:13px;color:var(--soft)}
+.certs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
+.certs{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.cert{display:flex;gap:14px;align-items:flex-start}
+.badge{flex:none;width:44px;height:44px;border-radius:50%;background:var(--mint);color:#0b0b0b;display:grid;place-items:center;font:700 15px "Space Grotesk",sans-serif}
+/* contact */
+.contact{background:var(--field);color:var(--fieldink)}
+.contact .two{align-items:stretch}
+.contact h2{font-size:clamp(34px,5vw,56px)}
+.dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 20px;margin:28px 0;font-size:16px}
+.dl dt{font-weight:600}
+.dl dd{margin:0;overflow-wrap:anywhere}
+form{background:var(--bg);color:var(--ink);border-radius:12px;padding:clamp(20px,3vw,32px);display:grid;gap:14px}
+label{font-size:14px;font-weight:600;display:grid;gap:6px}
+input,textarea{font:16px Inter,sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:130px;resize:vertical}
+.msg{font-size:14px;min-height:1.4em;margin:0}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--soft)}
+@media(max-width:900px){.skills,.certs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.skills .sk:last-child{grid-column:1/-1}}
+@media(max-width:760px){.hero,.two,.grid{grid-template-columns:minmax(0,1fr)}.panel{min-height:440px}.links{width:100%}}
+@media(max-width:600px){.cards,.skills,.certs{grid-template-columns:minmax(0,1fr)}.tl li{grid-template-columns:minmax(0,1fr);gap:6px}.facts div{padding:12px}.nav-cta{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.status i{animation:none}}
+@keyframes pulse{50%{box-shadow:0 0 0 8px color-mix(in srgb,#2bb673 0%,transparent)}}
+.status i{animation:pulse 2.4s ease-in-out infinite}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top">Akmal Zuhair</a>
+    <div class="links">
+      <a href="#about">About</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    </div>
+    <a class="btn nav-cta" href="#contact">Get in touch</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="text">
+    <span class="status"><i></i>Open to work · On-site or hybrid</span>
+    <h1>Akmal Zuhair</h1>
+    <p class="role">Aspiring Data Analyst · Python, SQL and R</p>
+    <p class="lead">Final-year Intelligent Systems Engineering student at Universiti Teknologi MARA, with a Diploma in Computer Science and two years of freelance web development. I turn data into clear answers and build the systems that collect it.</p>
+    <div class="cta">
+      <a class="btn" href="#work">View selected work</a>
+      <a class="btn ghost" href="#contact">Contact me</a>
+    </div>
+    <p class="note">Highlighted text still needs your details.</p>
+  </div>
+  <div class="panel" aria-label="Profile summary">
+    <svg class="mono" id="mono" aria-hidden="true"></svg>
+    <div class="frame"><div><b>AZ</b>Your photo goes here<br>(portrait, 4:5)</div></div>
+    <div class="facts">
+      <div><strong>2+</strong><span>Years freelance web development</span></div>
+      <div><strong>4</strong><span>Systems built</span></div>
+      <div><strong>10</strong><span>Certifications</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="about">
+  <div class="wrap two">
+    <div>
+      <h2>About me</h2>
+      <p class="note" style="margin-top:14px">Based in Kedah, Malaysia</p>
+    </div>
+    <div>
+      <p style="font-size:18px">I am a final-year Intelligent Systems Engineering student at UiTM, building on a Diploma in Computer Science. I work with Python, SQL and R, and I have built web systems for UiTM and for freelance clients since 2024.</p><p>Outside the classroom I plan and lead community programmes with youth and volunteer organisations, and I was formerly an advisor to CYCOM. I am looking for a data analyst role where I can combine technical work with planning and people skills.</p>
+      <div class="cards">
+        <div class="card"><small>Education</small><h3>BSc (Hons) Intelligent Systems Engineering, UiTM</h3><p>2025 to 2027 (final year). Diploma in Computer Science, UiTM, 2021 to 2024</p></div>
+        <div class="card"><small>Current role</small><h3>Freelance Web Developer</h3><p>Since September 2024, alongside planning roles with IKRAM and HARMONI</p></div>
+        <div class="card"><small>Focus areas</small><h3>Data analysis and applied AI</h3><p>Python, SQL, R, AI fundamentals and deep learning with PyTorch</p></div>
+        <div class="card"><small>Languages</small><h3>Bahasa Melayu, English, Arabic</h3><p>Arabic studied at Al Islah Secondary School</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="work">
+  <div class="wrap">
+    <div class="head"><h2>Selected work</h2><p class="note">From coursework, my internship and university projects.</p></div>
+    <div class="grid" id="projects"></div>
+  </div>
+</section>
+
+<section class="band" id="experience">
+  <div class="wrap two">
+    <div><h2>Experience</h2><p class="note" style="margin-top:14px">Most recent first.</p></div>
+    <ol class="tl" id="timeline"></ol>
+  </div>
+</section>
+
+<section class="band alt" id="skills">
+  <div class="wrap">
+    <div class="head"><h2>Skills and certifications</h2></div>
+    <div class="skills" id="skillgrid"></div>
+    <div class="certs" id="certs"></div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap two">
+    <div>
+      <h2>Let’s work together</h2>
+      <p style="margin-top:18px;max-width:30em">Open to data analyst roles, on-site or hybrid, and to freelance web projects. The quickest way to reach me is by email or LinkedIn.</p>
+      <dl class="dl">
+        <dt>Email</dt><dd class="ph">you@example.com</dd>
+        <dt>Phone</dt><dd class="ph">+60 12-345 6789</dd>
+        <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/akmal-zuhair-336aa9241/">linkedin.com/in/akmal-zuhair-336aa9241</a></dd>
+        <dt>GitHub</dt><dd class="ph">github.com/your-name</dd>
+        <dt>Location</dt><dd>Kedah, Malaysia</dd>
+      </dl>
+      <button class="btn" type="button" id="copy">Copy email address</button>
+    </div>
+    <form id="form" novalidate>
+      <h3>Send a message</h3>
+      <label for="f-name">Name<input id="f-name" name="name" autocomplete="name" required></label>
+      <label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+      <label for="f-msg">Message<textarea id="f-msg" name="message" required></textarea></label>
+      <button class="btn" type="submit">Send message</button>
+      <p class="msg" id="msg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:28px">
+  <div class="wrap"><span>© <span id="yr"></span> Akmal Zuhair</span><a href="#top">Back to top</a></div>
+</footer>
+
+<script>
+{
+const EMAIL = "you@example.com";
+const projects = [
+  {t:"Football Player Expert System", y:"2026", d:"A rule-based expert system that rates football players from 0 to 5 stars and estimates their market value in RM. IF-THEN rules fire by forward chaining over performance, age, contract, potential, club level, injury and discipline, and an explanation panel lists every rule that fired. Built for ISP543.", tags:["JavaScript","HTML","CSS","Expert systems"], k:2},
+  {t:"Queue Management System Prototype", y:"2025 – 2026", d:"A prototype queue management system for a finance setting, built from December 2025 to January 2026.", tags:["Prototype","Systems design"], k:1, ph:true},
+  {t:"ILD Management System", y:"2024", d:"A management website built for UiTM's Institute Leadership and Development during my internship. It is in use by the institute's coordinators.", tags:["Databases","Data management","XAMPP"], k:3},
+  {t:"ePic-rig", y:"2024", d:"A database-backed web project built at Universiti Teknologi MARA.", tags:["CSS","Databases"], k:0, ph:true}
+];
+const jobs = [
+  {w:"Feb 2026 – Present", r:"Coordinator of Volunteers", o:"Pemuda Gema KL", b:["Manage volunteers for the MySaveFood programme run with the Remeal app, Shah Alam"]},
+  {w:"Dec 2025 – Present", r:"EXCO", o:"Persatuan Belia HARMONI Malaysia", b:["Youth think tank work on nation building: strategic planning and partnerships"]},
+  {w:"Apr 2025 – Present", r:"Planning Executive", o:"Pertubuhan IKRAM Malaysia", b:["Freelance, hybrid. Planning work using analytical and social skills"]},
+  {w:"Sep 2024 – Present", r:"Freelance Web Developer", o:"Self-employed", b:["Websites for clients across Malaysia, hybrid"]},
+  {w:"Mar 2024 – Sep 2024", r:"Website Developer (Intern)", o:"Universiti Teknologi MARA", b:["Built the management system for the Institute Leadership and Development","Connected the site to its database using XAMPP and Visual Studio Code"]},
+  {w:"Jul – Sep 2024", r:"Volunteer", o:"KPDN Hero Pengguna and Ikram Teens", b:["Ran ice-breaking sessions for the KPDN Hero Pengguna programme in Merbok, Kedah","Secretariat for an Ikram Teens programme at Pusat Latihan Zakat"]}
+];
+const skills = [
+  {g:"Data and AI", s:["Python","SQL","R","AI fundamentals","Deep learning (PyTorch)","Generative AI ethics"]},
+  {g:"Web and systems", s:["HTML5","CSS","Databases","XAMPP","Visual Studio Code","Cybersecurity foundations"]},
+  {g:"Leadership", s:["Strategic planning","Strategic partnerships","Team problem solving","Corporate social responsibility","Diversity and inclusion","Ethical decision making"]}
+];
+const certs = [
+  {a:"G", t:"Google AI for Data Analysis", i:"Coursera · Sep 2026"},
+  {a:"G", t:"Google AI for Research and Insights", i:"Coursera · Sep 2026"},
+  {a:"AI", t:"Artificial Intelligence Essentials V2", i:"Coursera · Sep 2026"},
+  {a:"S", t:"Introduction to Clinical Data", i:"Stanford Online · Sep 2026"},
+  {a:"IBM", t:"Introduction to Artificial Intelligence", i:"IBM · Sep 2026"},
+  {a:"G", t:"AI Fundamentals", i:"Google · Sep 2026"},
+  {a:"G", t:"AI for Content Creation", i:"Google · Sep 2026"},
+  {a:"G", t:"Google AI", i:"Google"},
+  {a:"MD", t:"Understanding Digital Transformation", i:"MyDIGITAL Corporation · Sep 2026"},
+  {a:"DL", t:"Deep Learning with PyTorch: Siamese Network", i:"Coursera · Oct 2024"}
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* generated line artwork, one style per project */
+const art = k => {
+  let s = 7 + k * 131;
+  const r = () => (s = s * 16807 % 2147483647) / 2147483647;
+  let g = "";
+  if (k === 0) for (let i = 0; i < 9; i++) g += `<circle cx="${400 + i * 6}" cy="225" r="${30 + i * 26}" fill="none" stroke="currentColor" stroke-width="1.5"/>`;
+  if (k === 1) for (let i = 0; i < 14; i++) { const h = 40 + r() * 220; g += `<rect x="${110 + i * 42}" y="${330 - h}" width="26" height="${h}" fill="${i === 9 ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.5"/>`; }
+  if (k === 2) for (let i = 0; i < 18; i++) g += `<path d="M ${-40 + i * 50} 450 Q ${300 + r() * 200} ${60 + r() * 120} ${840 - i * 10} ${40 + i * 20}" fill="none" stroke="currentColor" stroke-width="1.2"/>`;
+  if (k === 3) for (let x = 0; x < 12; x++) for (let y = 0; y < 6; y++) { const z = r(); g += `<rect x="${120 + x * 48}" y="${80 + y * 48}" width="40" height="40" rx="${z > .7 ? 20 : 2}" fill="${z > .82 ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.3"/>`; }
+  return `<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${g}</svg>`;
+};
+
+document.getElementById("projects").innerHTML = projects.map(p => `
+  <article class="proj">
+    <div class="art">${art(p.k)}</div>
+    <div class="body">
+      <div class="top"><h3>${esc(p.t)}</h3><span class="yr">${esc(p.y)}</span></div>
+      <p>${p.ph ? `<span class="ph">${esc(p.d)} Add a line on what it does and your role.</span>` : esc(p.d)}</p>
+      <div class="tags">${p.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>
+    </div>
+  </article>`).join("");
+
+document.getElementById("timeline").innerHTML = jobs.map(j => `
+  <li><span class="when">${esc(j.w)}</span>
+    <div><h3>${esc(j.r)} <span>· ${esc(j.o)}</span></h3>
+    <ul>${j.b.map(b => `<li>${esc(b)}</li>`).join("")}</ul></div></li>`).join("");
+
+document.getElementById("skillgrid").innerHTML = skills.map(g => `
+  <div class="sk"><h3>${esc(g.g)}</h3><div class="tags">${g.s.map(n => `<span>${esc(n)}</span>`).join("")}</div></div>`).join("");
+
+document.getElementById("certs").innerHTML = certs.map(c => `
+  <div class="cert"><span class="badge">${esc(c.a)}</span><div><h3 style="font-size:17px">${esc(c.t)}</h3><p class="note" style="margin:4px 0 0">${esc(c.i)}</p></div></div>`).join("");
+
+/* monogram backdrop in the hero panel */
+const mono = document.getElementById("mono");
+const drawMono = () => {
+  const W = mono.clientWidth, H = mono.clientHeight, step = 28;
+  let g = "";
+  for (let x = step; x < W; x += step) g += `<line x1="${x}" y1="0" x2="${x}" y2="${H}" stroke="currentColor" stroke-opacity=".12"/>`;
+  for (let y = step; y < H; y += step) g += `<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="currentColor" stroke-opacity=".12"/>`;
+  g += `<circle cx="${W * .5}" cy="${H * .42}" r="${Math.min(W, H) * .42}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-opacity=".5"/>`;
+  mono.innerHTML = g;
+};
+const ro = new ResizeObserver(drawMono);
+ro.observe(mono);
+
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+const msg = document.getElementById("msg");
+document.getElementById("copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(EMAIL); msg.textContent = "Email address copied."; }
+  catch (e) { msg.textContent = "Copy is blocked here. The address is " + EMAIL + "."; }
+});
+document.getElementById("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target.elements;
+  if (!f.name.value.trim() || !/.+@.+\..+/.test(f.email.value) || !f.message.value.trim()) {
+    msg.textContent = "Please fill in your name, a valid email and a message.";
+    return;
+  }
+  msg.textContent = "This preview does not send messages yet. Please email " + EMAIL + " directly.";
+});
+}
+</script>
+</body>
+</html>
