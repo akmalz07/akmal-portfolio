@@ -138,11 +138,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
       <a class="btn" href="#work">View selected work</a>
       <a class="btn ghost" href="#contact">Contact me</a>
     </div>
-    <p class="note">Highlighted text still needs your details.</p>
   </div>
   <div class="panel" aria-label="Profile summary">
     <svg class="mono" id="mono" aria-hidden="true"></svg>
-    <div class="frame"><div><b>AZ</b>Your photo goes here<br>(portrait, 4:5)</div></div>
+    <div class="frame"><div><b>AZ</b>Akmal Zuhair<br>Kedah, Malaysia</div></div>
     <div class="facts">
       <div><strong>2+</strong><span>Years freelance web development</span></div>
       <div><strong>4</strong><span>Systems built</span></div>
@@ -197,10 +196,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
       <h2>Let’s work together</h2>
       <p style="margin-top:18px;max-width:30em">Open to data analyst roles, on-site or hybrid, and to freelance web projects. The quickest way to reach me is by email or LinkedIn.</p>
       <dl class="dl">
-        <dt>Email</dt><dd class="ph">you@example.com</dd>
-        <dt>Phone</dt><dd class="ph">+60 12-345 6789</dd>
+        <dt>Email</dt><dd><a href="mailto:zuhairakmalo@gmail.com">zuhairakmalo@gmail.com</a></dd>
         <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/akmal-zuhair-336aa9241/">linkedin.com/in/akmal-zuhair-336aa9241</a></dd>
-        <dt>GitHub</dt><dd class="ph">github.com/your-name</dd>
+        <dt>GitHub</dt><dd><a href="https://github.com/akmalz07">github.com/akmalz07</a></dd>
         <dt>Location</dt><dd>Kedah, Malaysia</dd>
       </dl>
       <button class="btn" type="button" id="copy">Copy email address</button>
@@ -222,7 +220,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 
 <script>
 {
-const EMAIL = "you@example.com";
+const EMAIL = "zuhairakmalo@gmail.com";
 const projects = [
   {t:"Football Player Expert System", y:"2026", d:"A rule-based expert system that rates football players from 0 to 5 stars and estimates their market value in RM. IF-THEN rules fire by forward chaining over performance, age, contract, potential, club level, injury and discipline, and an explanation panel lists every rule that fired. Built for ISP543.", tags:["JavaScript","HTML","CSS","Expert systems"], k:2},
   {t:"Queue Management System Prototype", y:"2025 – 2026", d:"A prototype queue management system for a finance setting, built from December 2025 to January 2026.", tags:["Prototype","Systems design"], k:1, ph:true},
@@ -273,7 +271,7 @@ document.getElementById("projects").innerHTML = projects.map(p => `
     <div class="art">${art(p.k)}</div>
     <div class="body">
       <div class="top"><h3>${esc(p.t)}</h3><span class="yr">${esc(p.y)}</span></div>
-      <p>${p.ph ? `<span class="ph">${esc(p.d)} Add a line on what it does and your role.</span>` : esc(p.d)}</p>
+      <p>${esc(p.d)}</p>
       <div class="tags">${p.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>
     </div>
   </article>`).join("");
