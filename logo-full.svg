@@ -3,7 +3,7 @@
 <g transform="translate(8 6)">
 <path d="M0 78 40 0 60 78 44 78 38 40 18 78z" fill="url(#g)"/>
 <path d="M40 0 34 52 38 40z" fill="#0c1f40"/>
-<path d="M18 78 38 40 34 52 26 78z" fill="#0c1f40"/>
+<path d="M18 78 38 40 34 52 26 78z" fill="#0c1f40"/><path d="M12.8 53H53.6L55.4 60H9.2z" fill="#0c1f40"/>
 </g>
 <g font-family="Inter,DejaVu Sans,sans-serif" fill="#0c1f40">
 <text x="82" y="30" font-size="19" font-weight="800">AKMAL</text>
