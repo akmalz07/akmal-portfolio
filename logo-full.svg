@@ -2,9 +2,9 @@
 <defs><linearGradient id="s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8279e6"/><stop offset="1" stop-color="#ff6f91"/></linearGradient></defs>
 <g transform="translate(6 8)">
 <path d="M0 74 34 0h12l30 74H62L40 18 14 74z" fill="#0c1f40"/>
-<path d="M21 70 38 32" stroke="#8279e6" stroke-width="3" stroke-linecap="round"/>
+
 <path d="M8 74C30 58 56 46 86 38 60 50 40 60 24 74z" fill="url(#s)"/>
-<text x="0" y="0" transform="translate(29 60) rotate(-24)" font-family="Inter,DejaVu Sans,sans-serif" font-size="8.5" font-weight="800" fill="#0c1f40" letter-spacing=".5">M.A.Z</text>
+<text x="0" y="0" transform="translate(23 62) rotate(-24)" font-family="Inter,DejaVu Sans,sans-serif" font-size="8.5" font-weight="800" fill="#0c1f40" letter-spacing=".5">M.A.Z</text>
 </g>
 <g font-family="Inter,DejaVu Sans,sans-serif" fill="#0c1f40">
 <text x="100" y="34" font-size="19" font-weight="800">AKMAL</text>
