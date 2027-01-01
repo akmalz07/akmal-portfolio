@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KeretaMalaysia: Car Registrations 2026 | Akmal Zuhair</title>
+<meta name="description" content="What Malaysians registered in 2026: top car models, electric cars, busiest months and popular colours, from JPJ open data.">
+<link rel="icon" href="../logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--navy:#0c1f40;--ink:#1a212d;--soft:#5b6779;--violet:#8279e6;--violet-d:#6a60d6;--lav:#f7f5ff;--lav2:#dcd8f3;--line:#e2e8f0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Playfair Display",Georgia,serif;color:var(--navy);line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,56px);color:#fff;max-width:17em}
+h2{font-size:clamp(25px,3vw,34px)}
+p{margin:0;max-width:64ch}
+a{color:var(--violet-d)}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:max(4vw,16px)}
+header{background:var(--navy);color:#cbd5e1;padding-block:20px clamp(36px,6vw,64px)}
+header .back{display:inline-block;color:#fff;padding:10px 0;margin-bottom:clamp(16px,4vw,40px)}
+header p{margin-top:16px;font-size:18px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:36px}
+.facts strong{display:block;font:700 clamp(27px,3.4vw,38px)/1.15 "Playfair Display",Georgia,serif;color:#fff}
+.facts span{font-size:14px}
+section{padding-block:clamp(40px,6vw,72px)}
+section:nth-of-type(even){background:var(--lav)}
+.soft{color:var(--soft);margin-top:10px}
+.chart{position:relative;margin-top:24px;min-height:300px}
+.chart svg{display:block;width:100%;touch-action:pan-y}
+.chart text{font:13px Inter,sans-serif;fill:var(--soft)}
+.chart text.lab{font-weight:600}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--navy);color:#fff;border-radius:8px;padding:8px 12px;font-size:13px;line-height:1.5;white-space:pre}
+.tabs{display:flex;gap:8px;margin-top:20px}
+.tabs button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid var(--navy);background:transparent;color:var(--navy);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--navy);color:#fff}
+.bars{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.bars li{display:grid;grid-template-columns:minmax(112px,160px) 1fr 68px;gap:10px;align-items:center;font-size:15px}
+.bars i{display:block;height:18px;border-radius:0 4px 4px 0;background:var(--lav2)}
+.bars li:first-child i{background:var(--violet)}
+.bars b{font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+dl{margin:20px 0 0;display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px}
+dl div{padding:14px 0;border-top:1px solid var(--line)}
+dt{font-weight:600}dd{margin:0;color:var(--soft);font-size:15px;overflow-wrap:anywhere}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.cta a{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;border:1.5px solid var(--navy);font-weight:600;font-size:15px;text-decoration:none;color:var(--navy)}
+.cta a:first-child{background:var(--navy);color:#fff}
+footer{background:var(--navy);color:#cbd5e1;padding-block:28px;font-size:14px}footer a{color:#fff}
+@media(max-width:700px){.facts{grid-template-columns:repeat(2,1fr)}dl{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="back" href="../">← Akmal Zuhair's portfolio</a>
+  <h1>What Malaysians drove home in 2026</h1>
+  <p>Car registrations from January to November 2026, from Road Transport Department (JPJ) open data.</p>
+  <div class="facts">
+    <div><strong data-k="total">–</strong><span>cars registered</span></div>
+    <div><strong data-k="share">–</strong><span>were electric</span></div>
+    <div><strong data-k="growth">–</strong><span>electric cars, Jan–Oct, compared with 2025</span></div>
+    <div><strong data-k="peak">–</strong><span>busiest month</span></div>
+  </div>
+</div></header>
+<main>
+<section><div class="wrap">
+  <h2>Perodua and Proton fill nine of the top ten</h2>
+  <p class="soft">Only the Toyota Hilux breaks in, at number ten.</p>
+  <div class="tabs"><button type="button" data-rank="models" aria-pressed="true">Models</button><button type="button" data-rank="makers" aria-pressed="false">Makers</button></div>
+  <ol class="bars" id="rank"></ol>
+</div></section>
+<section><div class="wrap">
+  <h2>Electric cars peaked in August, then fell</h2>
+  <p class="soft">November was less than half of August, but 2026 is still far ahead of 2025. The exact count for November 2025 was not found, so that line stops at October.</p>
+  <div class="chart" id="ev"></div>
+</div></section>
+<section><div class="wrap">
+  <h2>July was the busiest month, February the quietest</h2>
+  <p class="soft">All cars registered each month. December 2026 is not published yet.</p>
+  <div class="chart" id="months"></div>
+</div></section>
+<section><div class="wrap">
+  <h2>Grey has overtaken white</h2>
+  <p class="soft">Share of new cars by colour, January to July each year. Grey was third in 2018 and has led since 2024.</p>
+  <div class="chart" id="colours"></div>
+</div></section>
+<section><div class="wrap">
+  <h2>How this was made</h2>
+  <p class="soft">Model and maker totals come from the official Car Popularity page on data.gov.my. Monthly, electric and colour figures come from published counts of the same JPJ files by the PRO-NET dashboard, evcharge.my, SoyaCincau and ProductNation. They have not been recounted from the raw files for this page. The notebook downloads the raw files and does that count. Registrations are not the same as sales.</p>
+  <div class="cta"><a href="https://colab.research.google.com/github/akmalz07/akmal-portfolio/blob/main/kereta-malaysia/Malaysia_Car_Registrations.ipynb">Open the notebook in Colab</a><a href="https://github.com/akmalz07/akmal-portfolio/tree/main/kereta-malaysia">View code on GitHub</a></div>
+</div></section>
+<section><div class="wrap">
+  <h2>Malaysian open data</h2>
+  <dl>
+    <div><dt><a href="https://data.gov.my/data-catalogue/registration_transactions_car">JPJ car registrations</a></dt><dd>One row per car, from 2000 to now</dd></div>
+    <div><dt><a href="https://data.gov.my/data-catalogue/registrations_type_fuel">JPJ registrations by fuel</a></dt><dd>Monthly counts by vehicle type and fuel</dd></div>
+    <div><dt><a href="https://open.dosm.gov.my">OpenDOSM</a></dt><dd>Population, income and jobs</dd></div>
+    <div><dt><a href="https://data.bnm.gov.my">Bank Negara Malaysia</a></dt><dd>Interest rates and exchange rates</dd></div>
+    <div><dt><a href="https://data.gov.my">data.gov.my</a></dt><dd>Public datasets and APIs</dd></div>
+    <div><dt><a href="https://data.moh.gov.my">KKMNOW</a></dt><dd>Health and hospital statistics</dd></div>
+    <div><dt><a href="https://developer.data.gov.my/realtime-api/gtfs-static">GTFS Malaysia</a></dt><dd>Bus and rail routes and schedules</dd></div>
+  </dl>
+</div></section>
+</main>
+<footer><div class="wrap">Data: JPJ via <a href="https://data.gov.my">data.gov.my</a>, CC BY 4.0, to 30 November 2026. Not an official JPJ website.</div></footer>
+<script>
+const $=s=>document.querySelector(s),n=v=>v.toLocaleString('en-MY'),sum=(a,k)=>a.reduce((t,r)=>t+(r[k]||0),0);
+const load=f=>fetch(`data/${f}.csv`).then(r=>{if(!r.ok)throw Error(f);return r.text()}).then(t=>{const[h,...L]=t.trim().split(/\r?\n/).map(l=>l.split(','));return L.map(l=>Object.fromEntries(h.map((k,i)=>[k,l[i]===''?null:k==='name'||k==='month'||k==='year'?l[i]:+l[i]])))});
+const NS='http://www.w3.org/2000/svg';
+function el(p,t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;p.append(e);return e}
+function chart(box,rows,x,series,o){
+  box.replaceChildren();const W=box.clientWidth,H=320,M={t:14,r:o.bars?6:58,b:30,l:44};
+  const svg=el(box,'svg',{width:W,height:H,role:'img','aria-label':o.label});
+  const max=Math.ceil(Math.max(...rows.flatMap(r=>series.map(s=>r[s.k]||0)))/o.step)*o.step;
+  const pad=o.bars?(W-M.l-M.r)/rows.length/2:6,gap=(W-M.l-M.r-2*pad)/(rows.length-1);
+  const X=i=>M.l+pad+i*gap,Y=v=>H-M.b-v/max*(H-M.t-M.b);
+  for(let t=0;t<=max;t+=o.step){el(svg,'line',{x1:M.l,x2:W-M.r,y1:Y(t),y2:Y(t),stroke:'#e2e8f0'});el(svg,'text',{x:M.l-8,y:Y(t)+4,'text-anchor':'end'},o.tick(t))}
+  const every=gap<34?2:1;rows.forEach((r,i)=>{if(i%every===0)el(svg,'text',{x:X(i),y:H-8,'text-anchor':'middle'},r[x])});
+  if(o.bars){const k=series[0].k,top=Math.max(...rows.map(r=>r[k])),w=gap*.68;rows.forEach((r,i)=>el(svg,'rect',{x:X(i)-w/2,y:Y(r[k]),width:w,height:H-M.b-Y(r[k]),rx:4,fill:r[k]===top?'#8279e6':'#dcd8f3'}))}
+  else{const ends=[];series.forEach(s=>{const p=rows.map((r,i)=>[i,r[s.k]]).filter(q=>q[1]!=null);
+    el(svg,'path',{d:'M'+p.map(q=>X(q[0])+' '+Y(q[1])).join('L'),fill:'none',stroke:s.c,'stroke-width':s.w||2.5,'stroke-linejoin':'round','stroke-dasharray':s.d||'none'});
+    const l=p[p.length-1];el(svg,'circle',{cx:X(l[0]),cy:Y(l[1]),r:3.5,fill:s.c});if(l[0]<rows.length-1)el(svg,'text',{x:X(l[0]),y:Y(l[1])+22,'text-anchor':'middle',class:'lab',style:'fill:'+(s.t||s.c)},s.n);else ends.push({s,x:X(l[0])+9,y:Y(l[1])+4})});
+    ends.sort((a,b)=>a.y-b.y).forEach((e,i)=>{if(i)e.y=Math.max(e.y,ends[i-1].y+15);el(svg,'text',{x:e.x,y:e.y,class:'lab',style:'fill:'+(e.s.t||e.s.c)},e.s.n)})}
+  const g=el(svg,'line',{y1:M.t,y2:H-M.b,stroke:'#0c1f40','stroke-opacity':.35,visibility:'hidden'});
+  const tip=document.createElement('div');tip.className='tip';tip.hidden=true;box.append(tip);
+  const show=e=>{const px=e.clientX-svg.getBoundingClientRect().left,i=Math.max(0,Math.min(rows.length-1,Math.round((px-X(0))/gap))),r=rows[i];
+    tip.textContent=r[x]+'\n'+series.filter(s=>r[s.k]!=null).map(s=>s.n+': '+o.val(r[s.k])).join('\n');tip.hidden=false;
+    const l=X(i)+12;tip.style.left=Math.max(0,l+tip.offsetWidth>W?X(i)-12-tip.offsetWidth:l)+'px';
+    if(!o.bars){g.setAttribute('x1',X(i));g.setAttribute('x2',X(i));g.setAttribute('visibility','visible')}};
+  svg.addEventListener('pointermove',show);svg.addEventListener('pointerdown',show);
+  svg.addEventListener('pointerleave',()=>{tip.hidden=true;g.setAttribute('visibility','hidden')});
+}
+Promise.all(['monthly','models','makers','colours'].map(load)).then(([monthly,models,makers,colours])=>{
+  const both=monthly.filter(r=>r.ev_2025!=null),total=sum(monthly,'total_2026');
+  const long={Jan:'January',Feb:'February',Mar:'March',Apr:'April',May:'May',Jun:'June',Jul:'July',Aug:'August',Sep:'September',Oct:'October',Nov:'November',Dec:'December'};
+  const peak=monthly.reduce((a,b)=>b.total_2026>a.total_2026?b:a),gr=(sum(both,'ev_2026')/sum(both,'ev_2025')-1)*100;
+  const k={total:n(total),share:(sum(monthly,'ev_2026')/total*100).toFixed(1)+'%',growth:(gr>0?'+':'')+gr.toFixed(0)+'%',peak:long[peak.month]};
+  document.querySelectorAll('[data-k]').forEach(e=>e.textContent=k[e.dataset.k]);
+  const sets={models,makers};
+  const rank=w=>{const d=sets[w],m=d[0].registrations;$('#rank').replaceChildren(...d.map(r=>{const li=document.createElement('li'),a=document.createElement('span'),t=document.createElement('span'),i=document.createElement('i'),b=document.createElement('b');a.textContent=r.name;i.style.width=r.registrations/m*100+'%';t.append(i);b.textContent=n(r.registrations);li.append(a,t,b);return li}))};
+  const btns=document.querySelectorAll('[data-rank]');btns.forEach(b=>b.addEventListener('click',()=>{btns.forEach(x=>x.setAttribute('aria-pressed',x===b));rank(b.dataset.rank)}));rank('models');
+  const kf=t=>t>=1000?t/1000+'k':t;
+  const draw=()=>{
+    chart($('#ev'),monthly,'month',[{k:'ev_2026',n:'2026',c:'#8279e6',t:'#6a60d6',w:3},{k:'ev_2025',n:'2025',c:'#7d8797',t:'#5b6779'}],{step:2000,tick:kf,val:n,label:'Line chart: electric cars registered each month in 2026 and 2025. 2026 peaks at 8,834 in August and ends at 3,798 in November.'});
+    chart($('#months'),monthly,'month',[{k:'total_2026',n:'Cars'}],{bars:1,step:20000,tick:kf,val:n,label:'Bar chart: cars registered each month in 2026, highest in July at 80,030.'});
+    chart($('#colours'),colours,'year',[{k:'Grey',n:'Grey',c:'#5b6779',w:3.5},{k:'White',n:'White',c:'#8279e6',t:'#6a60d6',w:3},{k:'Silver',n:'Silver',c:'#a3adbb',t:'#5b6779',d:'6 4'},{k:'Black',n:'Black',c:'#0c1f40'},{k:'Red',n:'Red',c:'#c8323c'}],{step:10,tick:t=>t+'%',val:v=>v.toFixed(1)+'%',label:'Line chart: colour shares from 2018 to 2026. Grey rises from 15.3% to 24.2% and passes white.'});
+  };
+  draw();let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;draw()}});
+}).catch(()=>document.querySelectorAll('.chart,#rank').forEach(e=>e.textContent='The data could not load. Please refresh the page.'));
+</script>
+</body>
+</html>
